@@ -1208,5 +1208,14 @@ renderizador.setAnimationLoop(() => {
   renderizador.render(escena, camara);
 });
 </script>
+<script>
+// F: entrar o salir de pantalla completa
+document.addEventListener("keydown", function (e) {
+  if (e.key.toLowerCase() !== "f" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const d = document, el = d.documentElement;
+  if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  else (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+});
+</script>
 </body>
 </html>
